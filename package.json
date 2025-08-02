@@ -1,0 +1,16 @@
+{
+  "name": "primer-proyecto",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.0.6"
+  }
+}

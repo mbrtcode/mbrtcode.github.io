@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutbolGlobal - Noticias de Fútbol Mundial</title>
+    <meta name="description" content="Tu fuente confiable para las últimas noticias del fútbol mundial, fichajes y análisis de las grandes ligas europeas.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i data-lucide="globe" class="h-8 w-8 text-blue-600"></i>
+                    <span class="ml-2 text-xl font-bold text-gray-900">FutbolGlobal</span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#noticias" class="text-gray-700 hover:text-blue-600 transition-colors">Noticias</a>
+                    <a href="#fichajes" class="text-gray-700 hover:text-blue-600 transition-colors">Fichajes</a>
+                    <a href="#equipos" class="text-gray-700 hover:text-blue-600 transition-colors">Equipos</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors">Nosotros</a>
+                    <button id="loginBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        Iniciar Sesión
+                    </button>
+                </div>
+
+                <button id="mobileMenuBtn" class="md:hidden">
+                    <i data-lucide="menu" class="h-6 w-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden bg-white border-t hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#noticias" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Noticias</a>
+                <a href="#fichajes" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Fichajes</a>
+                <a href="#equipos" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Equipos</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Nosotros</a>
+                <button class="block w-full text-left px-3 py-2 text-blue-600 font-medium">Iniciar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Las Mejores Noticias del
+                    <span class="text-blue-200">Fútbol Mundial</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto">
+                    Mantente al día con las últimas noticias, fichajes y análisis del fútbol europeo. 
+                    Sigue a tus equipos favoritos y únete a la conversación.
+                </p>
+                <button class="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-50 transition-colors inline-flex items-center hover-scale">
+                    Únete Ahora
+                    <i data-lucide="chevron-right" class="ml-2 h-5 w-5"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Todo el Fútbol en un Solo Lugar</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Descubre por qué somos la plataforma líder en noticias deportivas
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="trending-up" class="h-6 w-6 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Noticias en Tiempo Real</h3>
+                    <p class="text-gray-600">Recibe las últimas noticias del fútbol mundial al instante, 24/7.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="users" class="h-6 w-6 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Mercado de Fichajes</h3>
+                    <p class="text-gray-600">Sigue todos los movimientos del mercado de transferencias.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="star" class="h-6 w-6 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Equipos Favoritos</h3>
+                    <p class="text-gray-600">Personaliza tu experiencia siguiendo a tus equipos favoritos.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow fade-in">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="message-circle" class="h-6 w-6 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Comunidad Activa</h3>
+                    <p class="text-gray-600">Comparte opiniones y debate con otros fanáticos del fútbol.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section id="noticias" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Últimas Noticias</h2>
+                <button class="text-blue-600 hover:text-blue-700 font-medium inline-flex items-center">
+                    Ver todas
+                    <i data-lucide="chevron-right" class="ml-1 h-4 w-4"></i>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News Article 1 -->
+                <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden hover-scale">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Mbappé celebrando un gol" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-blue-600 font-medium">La Liga</span>
+                            <div class="flex items-center text-gray-500 text-sm">
+                                <i data-lucide="clock" class="h-4 w-4 mr-1"></i>
+                                2 horas
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2 hover:text-blue-600 cursor-pointer">
+                            Mbappé marca doblete en la victoria del Real Madrid
+                        </h3>
+                        <p class="text-gray-600 mb-4">El delantero francés brilló en el Santiago Bernabéu con dos goles espectaculares.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <button class="flex items-center text-gray-500 hover:text-red-500 transition-colors like-btn">
+                                    <i data-lucide="heart" class="h-4 w-4 mr-1"></i>
+                                    <span class="like-count">234</span>
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-blue-500 transition-colors">
+                                    <i data-lucide="message-circle" class="h-4 w-4 mr-1"></i>
+                                    45
+                                </button>
+                            </div>
+                            <button class="text-gray-500 hover:text-gray-700 transition-colors">
+                                <i data-lucide="share-2" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Article 2 -->
+                <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden hover-scale">
+                    <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Jugador lesionado" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-blue-600 font-medium">Premier League</span>
+                            <div class="flex items-center text-gray-500 text-sm">
+                                <i data-lucide="clock" class="h-4 w-4 mr-1"></i>
+                                4 horas
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2 hover:text-blue-600 cursor-pointer">
+                            Manchester City confirma lesión de Haaland
+                        </h3>
+                        <p class="text-gray-600 mb-4">El noruego estará fuera de las canchas por aproximadamente 3 semanas.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <button class="flex items-center text-gray-500 hover:text-red-500 transition-colors like-btn">
+                                    <i data-lucide="heart" class="h-4 w-4 mr-1"></i>
+                                    <span class="like-count">189</span>
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-blue-500 transition-colors">
+                                    <i data-lucide="message-circle" class="h-4 w-4 mr-1"></i>
+                                    67
+                                </button>
+                            </div>
+                            <button class="text-gray-500 hover:text-gray-700 transition-colors">
+                                <i data-lucide="share-2" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Article 3 -->
+                <article class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden hover-scale">
+                    <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Estadio del Bayern Munich" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-blue-600 font-medium">Bundesliga</span>
+                            <div class="flex items-center text-gray-500 text-sm">
+                                <i data-lucide="clock" class="h-4 w-4 mr-1"></i>
+                                6 horas
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2 hover:text-blue-600 cursor-pointer">
+                            Bayern Munich busca refuerzos en enero
+                        </h3>
+                        <p class="text-gray-600 mb-4">Los bávaros exploran el mercado de invierno para fortalecer su mediocampo.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <button class="flex items-center text-gray-500 hover:text-red-500 transition-colors like-btn">
+                                    <i data-lucide="heart" class="h-4 w-4 mr-1"></i>
+                                    <span class="like-count">156</span>
+                                </button>
+                                <button class="flex items-center text-gray-500 hover:text-blue-500 transition-colors">
+                                    <i data-lucide="message-circle" class="h-4 w-4 mr-1"></i>
+                                    32
+                                </button>
+                            </div>
+                            <button class="text-gray-500 hover:text-gray-700 transition-colors">
+                                <i data-lucide="share-2" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transfer Market Section -->
+    <section id="fichajes" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Mercado de Fichajes</h2>
+                <p class="text-xl text-gray-600">Los últimos movimientos del mercado de transferencias</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">Jugador</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">Desde</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">Hacia</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">Precio</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" 
+                                             alt="Viktor Gyokeres" class="h-10 w-10 rounded-full object-cover">
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900">Viktor Gyokeres</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Sporting CP</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Arsenal</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">€85M</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">
+                                        Rumor
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" 
+                                             alt="Jamal Musiala" class="h-10 w-10 rounded-full object-cover">
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900">Jamal Musiala</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Bayern Munich</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Manchester City</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">€120M</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                        Negociando
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" 
+                                             alt="Rafael Leão" class="h-10 w-10 rounded-full object-cover">
+                                        <div class="ml-4">
+                                            <div class="text-sm font-medium text-gray-900">Rafael Leão</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">AC Milan</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">PSG</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">€90M</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                        Confirmado
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorite Teams Section -->
+    <section id="equipos" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Elige tus Equipos Favoritos</h2>
+                <p class="text-xl text-gray-600">
+                    Personaliza tu experiencia siguiendo a tus equipos de las grandes ligas europeas
+                </p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Premier League -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Premier League</h3>
+                    <p class="text-gray-600 mb-6">Inglaterra</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Arsenal">
+                            <div class="text-sm font-medium">Arsenal</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Chelsea">
+                            <div class="text-sm font-medium">Chelsea</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Liverpool">
+                            <div class="text-sm font-medium">Liverpool</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Manchester City">
+                            <div class="text-sm font-medium">Manchester City</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Manchester United">
+                            <div class="text-sm font-medium">Manchester United</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Tottenham">
+                            <div class="text-sm font-medium">Tottenham</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- La Liga -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">La Liga</h3>
+                    <p class="text-gray-600 mb-6">España</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Real Madrid">
+                            <div class="text-sm font-medium">Real Madrid</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Barcelona">
+                            <div class="text-sm font-medium">Barcelona</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Atlético Madrid">
+                            <div class="text-sm font-medium">Atlético Madrid</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Sevilla">
+                            <div class="text-sm font-medium">Sevilla</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Valencia">
+                            <div class="text-sm font-medium">Valencia</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Real Sociedad">
+                            <div class="text-sm font-medium">Real Sociedad</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Serie A -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Serie A</h3>
+                    <p class="text-gray-600 mb-6">Italia</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Juventus">
+                            <div class="text-sm font-medium">Juventus</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="AC Milan">
+                            <div class="text-sm font-medium">AC Milan</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Inter Milan">
+                            <div class="text-sm font-medium">Inter Milan</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Napoli">
+                            <div class="text-sm font-medium">Napoli</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="AS Roma">
+                            <div class="text-sm font-medium">AS Roma</div>
+                        </button>
+                        <button class="team-btn p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 text-gray-700 transition-all text-center" data-team="Lazio">
+                            <div class="text-sm font-medium">Lazio</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="saveTeamsSection" class="text-center mt-8 hidden">
+                <button id="saveTeamsBtn" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                    Guardar Equipos Favoritos (<span id="selectedCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                        La Plataforma de Fútbol Más Completa
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        FutbolGlobal es tu destino definitivo para mantenerte informado sobre el mundo del fútbol. 
+                        Desde las grandes ligas europeas hasta los fichajes más sorprendentes, cubrimos todo lo que necesitas saber.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Únete a nuestra comunidad de millones de fanáticos del fútbol, comenta las noticias, 
+                        sigue a tus equipos favoritos y no te pierdas ningún detalle de la pasión más grande del mundo.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">1M+</div>
+                            <div class="text-gray-600">Usuarios Activos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">24/7</div>
+                            <div class="text-gray-600">Cobertura</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Estadio de fútbol" class="rounded-xl shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contáctanos</h2>
+                <p class="text-xl text-gray-600">¿Tienes alguna pregunta? Estamos aquí para ayudarte</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <i data-lucide="mail" class="h-6 w-6 text-blue-600 mr-4"></i>
+                            <div>
+                                <div class="font-medium text-gray-900">Email</div>
+                                <div class="text-gray-600">contacto@futbolglobal.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="phone" class="h-6 w-6 text-blue-600 mr-4"></i>
+                            <div>
+                                <div class="font-medium text-gray-900">Teléfono</div>
+                                <div class="text-gray-600">+34 123 456 789</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="map-pin" class="h-6 w-6 text-blue-600 mr-4"></i>
+                            <div>
+                                <div class="font-medium text-gray-900">Dirección</div>
+                                <div class="text-gray-600">Madrid, España</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                        <input type="text" id="name" name="name" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                               placeholder="Tu nombre">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                               placeholder="tu@email.com">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                        <textarea id="message" name="message" rows="4" required
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                  placeholder="Tu mensaje"></textarea>
+                    </div>
+                    <button type="submit"
+                            class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="globe" class="h-8 w-8 text-blue-400"></i>
+                        <span class="ml-2 text-xl font-bold">FutbolGlobal</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Tu fuente confiable para las últimas noticias del fútbol mundial.</p>
+                    <div class="flex space-x-4">
+                        <i data-lucide="facebook" class="h-5 w-5 text-gray-400 hover:text-white cursor-pointer"></i>
+                        <i data-lucide="twitter" class="h-5 w-5 text-gray-400 hover:text-white cursor-pointer"></i>
+                        <i data-lucide="instagram" class="h-5 w-5 text-gray-400 hover:text-white cursor-pointer"></i>
+                        <i data-lucide="youtube" class="h-5 w-5 text-gray-400 hover:text-white cursor-pointer"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Ligas</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Premier League</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">La Liga</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Serie A</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Bundesliga</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Ligue 1</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Servicios</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Noticias</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Fichajes</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Resultados</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Estadísticas</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Newsletter</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Términos de Uso</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookies</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 FutbolGlobal. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Team selection functionality
+        const teamButtons = document.querySelectorAll('.team-btn');
+        const saveTeamsSection = document.getElementById('saveTeamsSection');
+        const selectedCount = document.getElementById('selectedCount');
+        const saveTeamsBtn = document.getElementById('saveTeamsBtn');
+        let selectedTeams = [];
+
+        teamButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const team = button.dataset.team;
+                
+                if (selectedTeams.includes(team)) {
+                    // Remove team
+                    selectedTeams = selectedTeams.filter(t => t !== team);
+                    button.classList.remove('border-blue-500', 'bg-blue-50', 'text-blue-700');
+                    button.classList.add('border-gray-200', 'text-gray-700');
+                } else {
+                    // Add team
+                    selectedTeams.push(team);
+                    button.classList.remove('border-gray-200', 'text-gray-700');
+                    button.classList.add('border-blue-500', 'bg-blue-50', 'text-blue-700');
+                }
+
+                // Update UI
+                selectedCount.textContent = selectedTeams.length;
+                if (selectedTeams.length > 0) {
+                    saveTeamsSection.classList.remove('hidden');
+                } else {
+                    saveTeamsSection.classList.add('hidden');
+                }
+            });
+        });
+
+        // Save teams functionality
+        saveTeamsBtn.addEventListener('click', () => {
+            alert(`Equipos favoritos guardados: ${selectedTeams.join(', ')}`);
+        });
+
+        // Like functionality
+        const likeButtons = document.querySelectorAll('.like-btn');
+        
+        likeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const likeCount = button.querySelector('.like-count');
+                const heartIcon = button.querySelector('[data-lucide="heart"]');
+                let count = parseInt(likeCount.textContent);
+                
+                if (button.classList.contains('liked')) {
+                    // Unlike
+                    count--;
+                    button.classList.remove('liked', 'text-red-500');
+                    button.classList.add('text-gray-500');
+                } else {
+                    // Like
+                    count++;
+                    button.classList.remove('text-gray-500');
+                    button.classList.add('liked', 'text-red-500');
+                }
+                
+                likeCount.textContent = count;
+            });
+        });
+
+        // Contact form functionality
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const message = formData.get('message');
+            
+            alert(`Gracias ${name}! Tu mensaje ha sido enviado. Te contactaremos pronto.`);
+            contactForm.reset();
+        });
+
+        // Login functionality
+        const loginBtn = document.getElementById('loginBtn');
+        let isLoggedIn = false;
+        
+        loginBtn.addEventListener('click', () => {
+            if (!isLoggedIn) {
+                const username = prompt('Ingresa tu nombre de usuario:');
+                if (username) {
+                    isLoggedIn = true;
+                    loginBtn.innerHTML = `<i data-lucide="user" class="h-4 w-4 mr-2"></i>${username}`;
+                    lucide.createIcons();
+                    alert(`¡Bienvenido ${username}!`);
+                }
+            } else {
+                isLoggedIn = false;
+                loginBtn.textContent = 'Iniciar Sesión';
+                alert('Has cerrado sesión');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
